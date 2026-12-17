@@ -67,39 +67,22 @@ const homePath = getRelativeLocaleUrl(locale, "");
             填对了还是报错？先别慌，小派把报错翻译成人话，照着清单自己动手排查。
           </p>
           <ul class="mt-4 flex flex-wrap gap-2" aria-label="常见报错">
-            <li>
-              <a
-                href={getRelativeLocaleUrl(
-                  locale,
-                  "posts/api-401-unauthorized"
-                )}
-                class="border-accent bg-muted/50 text-accent hover:bg-accent hover:text-accent-foreground inline-block rounded-full border px-3 py-1 text-sm font-semibold transition-colors"
-              >
-                401 先查 Key →
-              </a>
-            </li>
-            <li>
-              <a
-                href={getRelativeLocaleUrl(
-                  locale,
-                  "posts/api-429-too-many-requests"
-                )}
-                class="border-accent bg-muted/50 text-accent hover:bg-accent hover:text-accent-foreground inline-block rounded-full border px-3 py-1 text-sm font-semibold transition-colors"
-              >
-                429 先分清限流还是余额 →
-              </a>
-            </li>
             {
-              ["404 先查地址", "403 先查权限"].map(
-                label => (
-                  <li
-                    class="border-border bg-muted/50 text-muted-foreground rounded-full border px-3 py-1 text-sm"
-                    title="文章准备中"
+              [
+                ["401 先查 Key", "posts/api-401-unauthorized"],
+                ["404 先查地址", "posts/api-404-not-found"],
+                ["403 先查权限", "posts/api-403-forbidden"],
+                ["429 先分清限流还是余额", "posts/api-429-too-many-requests"],
+              ].map(([label, href]) => (
+                <li>
+                  <a
+                    href={getRelativeLocaleUrl(locale, href)}
+                    class="border-accent bg-muted/50 text-accent hover:bg-accent hover:text-accent-foreground inline-block rounded-full border px-3 py-1 text-sm font-semibold transition-colors"
                   >
-                    {label}
-                  </li>
-                )
-              )
+                    {label} →
+                  </a>
+                </li>
+              ))
             }
           </ul>
           <div class="mt-6 flex flex-wrap items-center gap-4">
