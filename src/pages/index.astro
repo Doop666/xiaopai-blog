@@ -67,10 +67,35 @@ const homePath = getRelativeLocaleUrl(locale, "");
             填对了还是报错？先别慌，小派把报错翻译成人话，照着清单自己动手排查。
           </p>
           <ul class="mt-4 flex flex-wrap gap-2" aria-label="常见报错">
+            <li>
+              <a
+                href={getRelativeLocaleUrl(
+                  locale,
+                  "posts/api-401-unauthorized"
+                )}
+                class="border-accent bg-muted/50 text-accent hover:bg-accent hover:text-accent-foreground inline-block rounded-full border px-3 py-1 text-sm font-semibold transition-colors"
+              >
+                401 先查 Key →
+              </a>
+            </li>
+            <li>
+              <a
+                href={getRelativeLocaleUrl(
+                  locale,
+                  "posts/api-429-too-many-requests"
+                )}
+                class="border-accent bg-muted/50 text-accent hover:bg-accent hover:text-accent-foreground inline-block rounded-full border px-3 py-1 text-sm font-semibold transition-colors"
+              >
+                429 先分清限流还是余额 →
+              </a>
+            </li>
             {
-              ["401 先查 Key", "404 先查地址", "403 先查权限", "429 先分清限流还是余额"].map(
+              ["404 先查地址", "403 先查权限"].map(
                 label => (
-                  <li class="border-border bg-muted/50 rounded-full border px-3 py-1 text-sm">
+                  <li
+                    class="border-border bg-muted/50 text-muted-foreground rounded-full border px-3 py-1 text-sm"
+                    title="文章准备中"
+                  >
                     {label}
                   </li>
                 )
@@ -129,7 +154,7 @@ const homePath = getRelativeLocaleUrl(locale, "");
             ))}
           </ul>
         </section>
-      ) : (
+      ) : sortedPosts.length > 0 ? null : (
         <section id="recent-posts" class="pt-12 pb-6">
           <h2 class="text-2xl font-semibold tracking-wide">最新文章</h2>
           <p class="text-muted-foreground mt-4 leading-relaxed">
