@@ -26,8 +26,11 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
+      // 搜索页和标签页是薄页面，不进 sitemap，把抓取留给文章本身
       filter: page =>
-        config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
+        (config.features?.showArchives !== false ||
+          !/\/archives\/?$/.test(page)) &&
+        !/\/(search|tags)(\/|$)/.test(new URL(page).pathname),
     }),
     inlineTocDeprecation(),
   ],
