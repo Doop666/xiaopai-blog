@@ -8,7 +8,7 @@ export default defineAstroPaperConfig({
       "AI编程入门与API报错自查，401/404/403/429 先查这几处。把报错翻译成人话，照着清单自己动手排查。",
     author: "小派",
     profile: "https://drami.ai/",
-    ogImage: "xiaopai.jpg",
+    ogImage: "og.jpg",
     lang: "zh-CN",
     timezone: "Asia/Shanghai",
     dir: "ltr",
