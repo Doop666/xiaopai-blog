@@ -18,3 +18,7 @@ remux 是国产模型 API，OpenAI / Anthropic 两种协议都兼容。站上是
 ## 这个站怎么更新
 
 每篇文章对应一个具体的报错或接入问题，写完一篇发一篇。内容以真实排查步骤为准，没实测过的说法不会写进来。
+
+## 其他站点
+
+避坑省钱与模型选择在主站 [dramiai.xyz](https://dramiai.xyz/)，工具接入教程在 [remux.ccwu.cc](https://remux.ccwu.cc/)，英文文档在 [drami.ccwu.cc](https://drami.ccwu.cc/)。各站内容不重复。
